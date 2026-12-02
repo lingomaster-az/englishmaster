@@ -122,8 +122,21 @@
   function getArr() {
     return (window.QUESTION_BANK && window.QUESTION_BANK[lvl] && window.QUESTION_BANK[lvl].length) ? window.QUESTION_BANK[lvl] : fallback[lvl];
   }
+  function loadSave() {
+    try {
+      var s = JSON.parse(localStorage.getItem('em_save') || '{}');
+      if (typeof s.hearts === 'number') hearts = Math.max(0, Math.min(5, s.hearts));
+      if (typeof s.solved === 'number') solved = s.solved;
+      if (s.lvl && fallback[s.lvl]) lvl = s.lvl;
+      if (typeof s.idx === 'number') idx = s.idx;
+    } catch (e) {}
+  }
 
-  function updateStats() {
+  function saveGame() {
+    try { localStorage.setItem('em_save', JSON.stringify({ hearts: hearts, solved: solved, lvl: lvl, idx: idx })); } catch (e) {}
+  }
+    function updateStats() {
+    saveGame();
     document.getElementById('hTxt').innerText = '❤️ ' + hearts;
     document.getElementById('pSolved').innerText = solved;
     document.getElementById('pHearts').innerText = '❤️ ' + hearts + ' / 5';
@@ -217,6 +230,11 @@ var box = document.getElementById('outBox');
 box.style.display = 'block';
 box.innerHTML = '✅ Natural Sentence: ' + val;
 }
+     loadSave();
+document.querySelectorAll('.lvl').forEach(function(el) { el.className = 'lvl'; });
+document.getElementById('c-' + lvl).className = 'lvl sel';
+document.getElementById('lHead').innerText = 'Level ' + lvl;
+document.getElementById('pLvl').innerText = lvl;
 renderQ();
 
   </script>
