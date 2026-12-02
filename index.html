@@ -1,4 +1,4 @@
-   <!DOCTYPE html>
+     <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="monetag" content="9da1dcf99955f60e2e5f2552dc4d6e96">
@@ -8,9 +8,9 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
     body { background: #0b1120; color: #f8fafc; padding-bottom: 85px; }
-    .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; }
+    .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2147483647; }
     .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
-    .box { max-width: 600px; margin: 0 auto; padding: 16px; position: relative; z-index: 10; }
+    .box { max-width: 600px; margin: 0 auto; padding: 16px; position: relative; z-index: 2147483647; }
     .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; color: #64748b; font-size: 13px; margin-bottom: 16px; }
     .tab { display: none; }
     .tab.on { display: block; }
@@ -26,7 +26,7 @@
     .btn { width: 100%; background: #3b82f6; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: bold; font-size: 15px; margin-top: 12px; cursor: pointer; }
     .btn-ad { background: linear-gradient(135deg, #f59e0b, #ea580c); }
     textarea { width: 100%; background: #1c2742; border: 1px solid #2a395c; color: #fff; padding: 12px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 999; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 2147483647; }
     .nbtn { background: none; border: none; color: #94a3b8; font-size: 13px; font-weight: bold; padding: 6px; cursor: pointer; }
     .nbtn.on { color: #60a5fa; }
   </style>
@@ -110,7 +110,6 @@
 <script src="questions.js"></script>
 <script>
   window.REWARD_AD_URL = 'https://uplcm.com';
-
   var lvl = 'A1', solved = 0, hearts = 5, idx = 0, answered = false;
   var fallback = {
     A1: [{ q: 'Complete: "She ___ to school every day."', a: 'She go to school.', b: 'She goes to school.', c: 'She going to school.', ok: 2 }],
@@ -234,8 +233,16 @@ box.style.display = 'block';
 box.innerHTML = '✅ Natural Sentence: ' + val;
 }
 renderQ();
-</script>
-<script>(function(s){s.dataset.zone='12406209',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+setTimeout(function() {
+var s = document.createElement('script');
+s.dataset.zone = '12406209';
+s.src = 'nap5k.com';
+document.body.appendChild(s);
+}, 3000);
+   </script>
 </body>
 </html>
+
+
+
 
