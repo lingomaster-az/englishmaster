@@ -181,14 +181,20 @@ document.getElementById('fbText').innerText = '';
 updateStats();
 }
 function sayQuestion() {
-var arr = getArr();
-var item = arr[idx % arr.length];
-if ('speechSynthesis' in window) {
-window.speechSynthesis.cancel();
-var u = new SpeechSynthesisUtterance(item.q.replace(/___/g, ' , '));
-u.lang = 'en-US';
-window.speechSynthesis.speak(u);
-}
+  var arr = getArr();
+  var item = arr[idx % arr.length];
+  if (!('speechSynthesis' in window)) { alert('Bu brauzer səsləndirməni dəstəkləmir.'); return; }
+  var text = item.q.replace(/___/g, ' , ');
+  var synth = window.speechSynthesis;
+  synth.cancel();
+  setTimeout(function () {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.onerror = function (e) { alert('Səs xətası: ' + e.error); };
+    synth.speak(u);
+    if (synth.paused) synth.resume();
+  }, 150);
 }
 function pickOpt(choice) {
 if (answered || hearts <= 0) return;
