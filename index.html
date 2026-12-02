@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="monetag" content="9da1dcf99955f60e2e5f2552dc4d6e96">
@@ -10,8 +10,8 @@
     body { background: #0b1120; color: #f8fafc; padding-bottom: 85px; }
     .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; }
     .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
-    .box { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 8px; text-align: center; color: #64748b; font-size: 12px; margin-bottom: 16px; overflow: hidden; }
+    .box { max-width: 600px; margin: 0 auto; padding: 16px; position: relative; z-index: 10; }
+    .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; color: #64748b; font-size: 13px; margin-bottom: 16px; }
     .tab { display: none; }
     .tab.on { display: block; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
@@ -26,7 +26,7 @@
     .btn { width: 100%; background: #3b82f6; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: bold; font-size: 15px; margin-top: 12px; cursor: pointer; }
     .btn-ad { background: linear-gradient(135deg, #f59e0b, #ea580c); }
     textarea { width: 100%; background: #1c2742; border: 1px solid #2a395c; color: #fff; padding: 12px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 999; }
     .nbtn { background: none; border: none; color: #94a3b8; font-size: 13px; font-weight: bold; padding: 6px; cursor: pointer; }
     .nbtn.on { color: #60a5fa; }
   </style>
@@ -165,8 +165,8 @@
     var arr = getArr();
     var pos = idx % arr.length;
     var item = arr[pos];
-    document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
 Use code with caution.
+document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
 document.getElementById('qText').innerText = item.q;
 document.getElementById('o1').innerText = item.a;
 document.getElementById('o2').innerText = item.b;
@@ -231,11 +231,11 @@ val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yester
 val = val.charAt(0).toUpperCase() + val.slice(1);
 var box = document.getElementById('outBox');
 box.style.display = 'block';
-box.innerHTML = '✅ Natural Sentence: ' + val + '';
+box.innerHTML = '✅ Natural Sentence: ' + val;
 }
 renderQ();
-
 </script>
 <script>(function(s){s.dataset.zone='12406209',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
+
