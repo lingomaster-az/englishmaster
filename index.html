@@ -8,10 +8,10 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
     body { background: #0b1120; color: #f8fafc; padding-bottom: 85px; }
-    .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2147483647; }
+    .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; }
     .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
-    .box { max-width: 600px; margin: 0 auto; padding: 16px; position: relative; z-index: 2147483647; }
-    .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; color: #64748b; font-size: 13px; margin-bottom: 16px; }
+    .box { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 16px; }
     .tab { display: none; }
     .tab.on { display: block; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
@@ -26,7 +26,7 @@
     .btn { width: 100%; background: #3b82f6; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: bold; font-size: 15px; margin-top: 12px; cursor: pointer; }
     .btn-ad { background: linear-gradient(135deg, #f59e0b, #ea580c); }
     textarea { width: 100%; background: #1c2742; border: 1px solid #2a395c; color: #fff; padding: 12px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 2147483647; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 9999; }
     .nbtn { background: none; border: none; color: #94a3b8; font-size: 13px; font-weight: bold; padding: 6px; cursor: pointer; }
     .nbtn.on { color: #60a5fa; }
   </style>
@@ -39,8 +39,8 @@
 </div>
 
 <div class="box">
-  <div class="ad" id="adBannerSlot">
-    <a href="https://uplcm.com" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; text-decoration:none; font-weight:bold;">🎁 Sponsorlu Təklif — Pulsuz Resurslara Bax →</a>
+  <div class="ad">
+    <a href="https://uplcm.com" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; text-decoration:none; font-weight:bold; font-size:13px;">🎁 Sponsorlu Təklif — Pulsuz Resurslara Bax →</a>
   </div>
 
   <div class="tab on" id="t-levels">
@@ -109,7 +109,6 @@
 
 <script src="questions.js"></script>
 <script>
-  window.REWARD_AD_URL = 'https://uplcm.com';
   var lvl = 'A1', solved = 0, hearts = 5, idx = 0, answered = false;
   var fallback = {
     A1: [{ q: 'Complete: "She ___ to school every day."', a: 'She go to school.', b: 'She goes to school.', c: 'She going to school.', ok: 2 }],
@@ -128,19 +127,13 @@
     document.getElementById('hTxt').innerText = '❤️ ' + hearts;
     document.getElementById('pSolved').innerText = solved;
     document.getElementById('pHearts').innerText = '❤️ ' + hearts + ' / 5';
-    if (hearts <= 0) {
-      document.getElementById('quizArea').style.display = 'none';
-      document.getElementById('lockArea').style.display = 'block';
-    } else {
-      document.getElementById('quizArea').style.display = 'block';
-      document.getElementById('lockArea').style.display = 'none';
-    }
+    document.getElementById('quizArea').style.display = hearts <= 0 ? 'none' : 'block';
+    document.getElementById('lockArea').style.display = hearts <= 0 ? 'block' : 'none';
   }
 
   function setLvl(code) {
     lvl = code; idx = 0;
-    var all = document.querySelectorAll('.lvl');
-    for (var i = 0; i < all.length; i++) { all[i].className = 'lvl'; }
+    document.querySelectorAll('.lvl').forEach(function(el) { el.className = 'lvl'; });
     document.getElementById('c-' + code).className = 'lvl sel';
     document.getElementById('lHead').innerText = 'Level ' + code;
     document.getElementById('pLvl').innerText = code;
@@ -148,13 +141,11 @@
   }
 
   function openTab(name) {
-    var tabs = document.querySelectorAll('.tab');
-    for (var i = 0; i < tabs.length; i++) { tabs[i].className = 'tab'; }
-    var btns = document.querySelectorAll('.nbtn');
-    for (var j = 0; j < btns.length; j++) { btns[j].className = 'nbtn'; }
+    document.querySelectorAll('.tab').forEach(function(el) { el.className = 'tab'; });
+    document.querySelectorAll('.nbtn').forEach(function(el) { el.className = 'nbtn'; });
     document.getElementById('t-' + name).className = 'tab on';
     document.getElementById('b-' + name).className = 'nbtn on';
-    if (name === 'lesson') { renderQ(); }
+    if (name === 'lesson') renderQ();
     updateStats();
   }
 
@@ -164,14 +155,14 @@
     var arr = getArr();
     var pos = idx % arr.length;
     var item = arr[pos];
+    document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
+    document.getElementById('qText').innerText = item.q;
+    document.getElementById('o1').innerText = item.a;
+    document.getElementById('o2').innerText = item.b;
+    document.getElementById('o3').innerText = item.c;
+    document.getElementById('o1').className = 'opt';
+    document.getElementById('o2').className = 'opt';
 
-document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
-document.getElementById('qText').innerText = item.q;
-document.getElementById('o1').innerText = item.a;
-document.getElementById('o2').innerText = item.b;
-document.getElementById('o3').innerText = item.c;
-document.getElementById('o1').className = 'opt';
-document.getElementById('o2').className = 'opt';
 document.getElementById('o3').className = 'opt';
 document.getElementById('fbText').innerText = '';
 updateStats();
@@ -179,53 +170,47 @@ updateStats();
 function sayQuestion() {
 var arr = getArr();
 var item = arr[idx % arr.length];
-var correctTxt = item.q.replace(/___/g, 'blank');
 if ('speechSynthesis' in window) {
 window.speechSynthesis.cancel();
-var u = new SpeechSynthesisUtterance(correctTxt);
+var u = new SpeechSynthesisUtterance(item.q.replace(/___/g, 'blank'));
 u.lang = 'en-US';
 window.speechSynthesis.speak(u);
 }
 }
 function pickOpt(choice) {
-if (answered || hearts <= 0) { return; }
+if (answered || hearts <= 0) return;
 answered = true;
 var arr = getArr();
 var item = arr[idx % arr.length];
 var fb = document.getElementById('fbText');
 document.getElementById('o' + item.ok).className = 'opt ok';
 if (choice === item.ok) {
-solved = solved + 1;
+solved++;
 fb.style.color = '#34d399';
 fb.innerText = '✅ Correct!';
 } else {
 document.getElementById('o' + choice).className = 'opt no';
-hearts = hearts > 0 ? hearts - 1 : 0;
+hearts = Math.max(0, hearts - 1);
 fb.style.color = '#f87171';
 fb.innerText = '❌ Wrong! (-1 ❤️)';
-if (hearts <= 0) {
-setTimeout(updateStats, 800);
-return;
-}
+if (hearts <= 0) { setTimeout(updateStats, 800); return; }
 }
 updateStats();
 }
 function loadNext() {
 if (hearts <= 0) { updateStats(); return; }
-idx = idx + 1;
+idx++;
 renderQ();
 }
 function watchHeartAd() {
-if (window.REWARD_AD_URL) {
-window.open(window.REWARD_AD_URL, '_blank', 'noopener,noreferrer');
-}
+window.open('https://uplcm.com/4/12405762, '_blank', 'noopener,noreferrer');
 hearts = 5;
-alert('❤️ +5 Can əlavə olundu! Davam edə bilərsən.');
+alert('❤️ +5 Can əlavə olundu!');
 renderQ();
 }
 function runFix() {
 var val = document.getElementById('inBox').value.trim();
-if (!val) { return; }
+if (!val) return;
 val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yesterday i go/gi, 'Yesterday I went').replace(/i is/gi, 'I am').replace(/she don't/gi, "she doesn't");
 val = val.charAt(0).toUpperCase() + val.slice(1);
 var box = document.getElementById('outBox');
@@ -233,7 +218,8 @@ box.style.display = 'block';
 box.innerHTML = '✅ Natural Sentence: ' + val;
 }
 renderQ();
-   </script>
+
+  </script>
 </body>
 </html>
 
