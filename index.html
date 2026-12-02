@@ -1,7 +1,7 @@
-   <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta name="monetag" content="9da1dcf99955f60e2e5f2552dc4d6e96">
+  <meta name="monetag" content="9da1dcf99955f60e2e5f2552dc4d6e96">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EnglishMaster A1–C2</title>
@@ -11,7 +11,7 @@
     .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; }
     .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
     .box { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .ad { background: #0f172a; border: 1px dashed #334155; border-radius: 12px; padding: 12px; text-align: center; color: #64748b; font-size: 12px; margin-bottom: 16px; }
+    .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 8px; text-align: center; color: #64748b; font-size: 12px; margin-bottom: 16px; overflow: hidden; }
     .tab { display: none; }
     .tab.on { display: block; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
@@ -39,7 +39,9 @@
 </div>
 
 <div class="box">
-  <div class="ad" id="adBannerSlot">Ad Space (Paste Monetag or Google AdSense Code Here)</div>
+  <div class="ad" id="adBannerSlot">
+    <a href="https://uplcm.com" target="_blank" rel="noopener noreferrer" style="color:#60a5fa; text-decoration:none; font-weight:bold;">🎁 Sponsorlu Təklif — Pulsuz Resurslara Bax →</a>
+  </div>
 
   <div class="tab on" id="t-levels">
     <h2>Choose Your Level (A1 – C2)</h2>
@@ -107,6 +109,8 @@
 
 <script src="questions.js"></script>
 <script>
+  window.REWARD_AD_URL = 'https://uplcm.com';
+
   var lvl = 'A1', solved = 0, hearts = 5, idx = 0, answered = false;
   var fallback = {
     A1: [{ q: 'Complete: "She ___ to school every day."', a: 'She go to school.', b: 'She goes to school.', c: 'She going to school.', ok: 2 }],
@@ -151,7 +155,8 @@
     for (var j = 0; j < btns.length; j++) { btns[j].className = 'nbtn'; }
     document.getElementById('t-' + name).className = 'tab on';
     document.getElementById('b-' + name).className = 'nbtn on';
-    if (name === 'lesson') { renderQ(); updateStats(); }
+    if (name === 'lesson') { renderQ(); }
+    updateStats();
   }
 
   function renderQ() {
@@ -161,11 +166,11 @@
     var pos = idx % arr.length;
     var item = arr[pos];
     document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
-    document.getElementById('qText').innerText = item.q;
-    document.getElementById('o1').innerText = item.a;
-    document.getElementById('o2').innerText = item.b;
-    document.getElementById('o3').innerText = item.c;
-
+Use code with caution.
+document.getElementById('qText').innerText = item.q;
+document.getElementById('o1').innerText = item.a;
+document.getElementById('o2').innerText = item.b;
+document.getElementById('o3').innerText = item.c;
 document.getElementById('o1').className = 'opt';
 document.getElementById('o2').className = 'opt';
 document.getElementById('o3').className = 'opt';
@@ -194,7 +199,6 @@ if (choice === item.ok) {
 solved = solved + 1;
 fb.style.color = '#34d399';
 fb.innerText = '✅ Correct!';
-
 } else {
 document.getElementById('o' + choice).className = 'opt no';
 hearts = hearts > 0 ? hearts - 1 : 0;
@@ -213,7 +217,9 @@ idx = idx + 1;
 renderQ();
 }
 function watchHeartAd() {
-if (window.REWARD_AD_URL) { window.open(window.REWARD_AD_URL, '_blank'); }
+if (window.REWARD_AD_URL) {
+window.open(window.REWARD_AD_URL, '_blank', 'noopener,noreferrer');
+}
 hearts = 5;
 alert('❤️ +5 Can əlavə olundu! Davam edə bilərsən.');
 renderQ();
@@ -221,15 +227,15 @@ renderQ();
 function runFix() {
 var val = document.getElementById('inBox').value.trim();
 if (!val) { return; }
-val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yesterday i go/gi, 'Yesterday I went').replace(/i is/gi, 'I am');
+val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yesterday i go/gi, 'Yesterday I went').replace(/i is/gi, 'I am').replace(/she don't/gi, "she doesn't");
 val = val.charAt(0).toUpperCase() + val.slice(1);
 var box = document.getElementById('outBox');
 box.style.display = 'block';
-box.innerHTML = '✅ Natural Sentence:' + val + '';
+box.innerHTML = '✅ Natural Sentence: ' + val + '';
 }
 renderQ();
 
 </script>
+<script>(function(s){s.dataset.zone='12406209',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
-
