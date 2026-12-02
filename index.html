@@ -185,7 +185,7 @@ var arr = getArr();
 var item = arr[idx % arr.length];
 if ('speechSynthesis' in window) {
 window.speechSynthesis.cancel();
-var u = new SpeechSynthesisUtterance(item.q.replace(/___/g, 'blank'));
+var u = new SpeechSynthesisUtterance(item.q.replace(/___/g, ' , '));
 u.lang = 'en-US';
 window.speechSynthesis.speak(u);
 }
