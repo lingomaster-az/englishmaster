@@ -4,12 +4,18 @@
   <meta name="monetag" content="9da1dcf99955f60e2e5f2552dc4d6e96">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="EnglishMaster — A1-dən C2-yə qədər 600 pulsuz ingilis dili sualı, günün sözü və gündəlik seriya." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>EnglishMaster A1–C2</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
     body { background: #0b1120; color: #f8fafc; padding-bottom: 85px; }
     .top { background: #131c31; padding: 14px 16px; border-bottom: 1px solid #2a395c; display: flex; justify-content: space-between; align-items: center; }
-    .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .pill { background: #1c2742; border: 1px solid #2a395c; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; display: inline-block; }
+    .pill + .pill { margin-left: 6px; }
     .box { max-width: 600px; margin: 0 auto; padding: 16px; }
     .ad { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 16px; }
     .tab { display: none; }
@@ -25,17 +31,30 @@
     .speak { background: #1e3a8a; border: 1px solid #3b82f6; color: #93c5fd; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; margin-bottom: 10px; cursor: pointer; }
     .btn { width: 100%; background: #3b82f6; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: bold; font-size: 15px; margin-top: 12px; cursor: pointer; }
     .btn-ad { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .btn-wa { background: #16a34a; margin-top: 8px; }
+    .btn-gray { background: #334155; }
+    .ex { display: none; margin-top: 10px; padding: 12px; border-radius: 12px; background: #0f172a; border: 1px solid #2a395c; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+    .muted { color: #94a3b8; font-size: 14px; }
     textarea { width: 100%; background: #1c2742; border: 1px solid #2a395c; color: #fff; padding: 12px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; z-index: 9999; }
-    .nbtn { background: none; border: none; color: #94a3b8; font-size: 13px; font-weight: bold; padding: 6px; cursor: pointer; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #2a395c; display: grid; grid-template-columns: repeat(5, 1fr); padding: 10px 2px; z-index: 9999; }
+    .nbtn { background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: bold; padding: 6px; cursor: pointer; }
     .nbtn.on { color: #60a5fa; }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .mbtn { background: #1c2742; border: 1px solid #2a395c; color: #94a3b8; padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .mbtn.on { border-color: #3b82f6; background: #172554; color: #93c5fd; }
+    .inp { width: 100%; background: #1c2742; border: 1px solid #2a395c; color: #fff; padding: 13px; border-radius: 10px; font-size: 16px; margin-top: 8px; }
+    .tbtn { background: #131c31; border: 2px solid #2a395c; border-radius: 14px; padding: 14px 8px; color: #f8fafc; text-align: center; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .tbtn small { display: block; color: #94a3b8; font-size: 11px; font-weight: normal; margin-top: 4px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   </style>
 </head>
 <body>
 
 <div class="top">
   <strong>📘 EnglishMaster</strong>
-  <span class="pill" id="hTxt">❤️ 5</span>
+  <span>
+    <span class="pill" id="sTxt">🔥 0</span><span class="pill" id="hTxt">❤️ 5</span>
+  </span>
 </div>
 
 <div class="box">
@@ -44,17 +63,27 @@
   </div>
 
   <div class="tab on" id="t-levels">
+    <div class="card" id="wotd" style="display:none;">
+      <div class="muted" style="font-size:12px;">📅 Günün sözü</div>
+      <div id="wWord" style="font-size:24px; font-weight:bold; margin:4px 0;"></div>
+      <div id="wMean" style="color:#cbd5e1;"></div>
+      <button class="speak" style="margin:10px 0 0;" onclick="sayWord()">🔊 Listen</button>
+    </div>
+
     <h2>Choose Your Level (A1 – C2)</h2>
-    <p style="color:#94a3b8; font-size:14px; margin-top:4px;">100 interactive questions per level (600 total):</p>
+    <p class="muted" id="lvlSub" style="margin-top:4px;">Interactive questions for every level:</p>
     <div class="grid">
-      <div class="lvl sel" id="c-A1" onclick="setLvl('A1')"><span class="tag">A1 • 100 Qs</span><h3>Beginner</h3><p style="color:#94a3b8;font-size:12px;">Basic phrases &amp; present</p></div>
-      <div class="lvl" id="c-A2" onclick="setLvl('A2')"><span class="tag">A2 • 100 Qs</span><h3>Elementary</h3><p style="color:#94a3b8;font-size:12px;">Daily life &amp; past tense</p></div>
-      <div class="lvl" id="c-B1" onclick="setLvl('B1')"><span class="tag">B1 • 100 Qs</span><h3>Intermediate</h3><p style="color:#94a3b8;font-size:12px;">Travel &amp; conditionals</p></div>
-      <div class="lvl" id="c-B2" onclick="setLvl('B2')"><span class="tag">B2 • 100 Qs</span><h3>Upper-Int.</h3><p style="color:#94a3b8;font-size:12px;">Fluency &amp; idioms</p></div>
-      <div class="lvl" id="c-C1" onclick="setLvl('C1')"><span class="tag">C1 • 100 Qs</span><h3>Advanced</h3><p style="color:#94a3b8;font-size:12px;">Academic &amp; business</p></div>
-      <div class="lvl" id="c-C2" onclick="setLvl('C2')"><span class="tag">C2 • 100 Qs</span><h3>Proficient</h3><p style="color:#94a3b8;font-size:12px;">Native-level mastery</p></div>
+      <div class="lvl sel" id="c-A1" onclick="setLvl('A1')"><span class="tag" id="n-A1">A1</span><h3>Beginner</h3><p style="color:#94a3b8;font-size:12px;">Basic phrases &amp; present</p></div>
+      <div class="lvl" id="c-A2" onclick="setLvl('A2')"><span class="tag" id="n-A2">A2</span><h3>Elementary</h3><p style="color:#94a3b8;font-size:12px;">Daily life &amp; past tense</p></div>
+      <div class="lvl" id="c-B1" onclick="setLvl('B1')"><span class="tag" id="n-B1">B1</span><h3>Intermediate</h3><p style="color:#94a3b8;font-size:12px;">Travel &amp; conditionals</p></div>
+      <div class="lvl" id="c-B2" onclick="setLvl('B2')"><span class="tag" id="n-B2">B2</span><h3>Upper-Int.</h3><p style="color:#94a3b8;font-size:12px;">Fluency &amp; grammar</p></div>
+      <div class="lvl" id="c-C1" onclick="setLvl('C1')"><span class="tag" id="n-C1">C1</span><h3>Advanced</h3><p style="color:#94a3b8;font-size:12px;">Academic &amp; business</p></div>
+      <div class="lvl" id="c-C2" onclick="setLvl('C2')"><span class="tag" id="n-C2">C2</span><h3>Proficient</h3><p style="color:#94a3b8;font-size:12px;">Native-level mastery</p></div>
+      <div class="lvl" id="c-IELTS" onclick="setLvl('IELTS')" style="display:none;"><span class="tag" id="n-IELTS" style="background:#7c3aed;">IELTS</span><h3>IELTS Prep</h3><p style="color:#94a3b8;font-size:12px;">Academic vocab &amp; grammar</p></div>
+      <div class="lvl" id="c-DIM" onclick="setLvl('DIM')" style="display:none;"><span class="tag" id="n-DIM" style="background:#7c3aed;">DİM</span><h3>DİM tipli</h3><p style="color:#94a3b8;font-size:12px;">Grammar &amp; vocabulary practice</p></div>
     </div>
     <button class="btn" onclick="openTab('lesson')">Start Lesson →</button>
+    <button class="btn btn-gray" id="installBtn" onclick="installApp()">📲 Ana ekrana əlavə et</button>
   </div>
 
   <div class="tab" id="t-lesson">
@@ -63,27 +92,79 @@
       <span class="pill" id="qCount">1 / 100</span>
     </div>
 
+    <div class="modes" id="modeBar">
+      <button class="mbtn on" id="m-test" onclick="setMode('test')">📝 Test</button>
+      <button class="mbtn" id="m-listen" onclick="setMode('listen')">🎧 Dinlə</button>
+      <button class="mbtn" id="m-write" onclick="setMode('write')">⌨️ Yaz</button>
+    </div>
+
     <div class="card" id="quizArea">
-      <button class="speak" onclick="sayQuestion()">🔊 Listen English</button>
+      <button class="speak" id="speakBtn" onclick="sayQuestion()">🔊 Listen English</button>
       <p id="qText" style="font-weight:bold; font-size:16px; margin-bottom:8px;">Loading...</p>
       <button class="opt" id="o1" onclick="pickOpt(1)">Option 1</button>
       <button class="opt" id="o2" onclick="pickOpt(2)">Option 2</button>
       <button class="opt" id="o3" onclick="pickOpt(3)">Option 3</button>
+      <div id="writeBox" style="display:none;">
+        <input class="inp" id="wInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngiliscə yaz..." />
+        <button class="btn" id="wCheck" onclick="checkWrite()">Yoxla ✔</button>
+      </div>
       <p id="fbText" style="margin-top:12px; font-weight:bold;"></p>
+      <div class="ex" id="exBox"></div>
       <button class="btn" id="nextBtn" onclick="loadNext()">Next Question →</button>
     </div>
 
     <div class="card" id="lockArea" style="display:none; text-align:center; padding:24px 16px;">
       <div style="font-size:44px; margin-bottom:8px;">💔</div>
       <h3 style="font-size:19px; margin-bottom:8px;">Canların bitdi! (❤️ 0)</h3>
-      <p style="color:#94a3b8; font-size:14px; margin-bottom:16px;">Davam etmək üçün qısa reklama bax və bütün canlarını yenilə.</p>
+      <p class="muted" style="margin-bottom:16px;">Davam etmək üçün qısa reklama bax və bütün canlarını yenilə.</p>
       <button class="btn btn-ad" onclick="watchHeartAd()">🎬 Qısa reklama bax (❤️ +5 Can)</button>
+      <button class="btn btn-wa" onclick="shareWA()">📱 5 nəfərə WhatsApp-da paylaş (<span class="shCnt">0</span>/5) → +5 can ❤️</button>
+      <p class="muted" style="font-size:12px; margin-top:8px;">WhatsApp-da paylaşıb geri qayıt. 5 paylaşmadan sonra canların yenilənir (gündə 1 dəfə).</p>
+    </div>
+  </div>
+
+  <div class="tab" id="t-words">
+    <div id="wTopics">
+      <h2>Mövzu üzrə sözlər</h2>
+      <p class="muted" style="margin-top:4px;">Mövzunu seç, kartlarla öyrən və test et (canlara təsir etmir):</p>
+      <div class="grid" id="wGrid"></div>
+    </div>
+    <div id="wTopicView" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="speak" style="margin:0;" onclick="backTopics()">← Mövzular</button>
+        <span class="pill" id="wProg">1 / 12</span>
+      </div>
+      <h2 id="wTitle" style="margin-bottom:10px;"></h2>
+      <div class="row2" style="margin-bottom:10px;">
+        <button class="mbtn on" id="wm-cards" onclick="wMode('cards')">📖 Kartlar</button>
+        <button class="mbtn" id="wm-quiz" onclick="wMode('quiz')">🧠 Test</button>
+      </div>
+      <div class="card" id="wCard">
+        <div id="cWord" style="font-size:30px; font-weight:bold; text-align:center; margin:8px 0;"></div>
+        <div style="text-align:center;"><button class="speak" onclick="sayCard()">🔊 Listen</button></div>
+        <div id="cMean" style="text-align:center; font-size:19px; color:#cbd5e1; min-height:30px;"></div>
+        <button class="btn btn-gray" id="cShow" onclick="revealCard()">Mənasını göstər</button>
+        <div id="cBtns" style="display:none;" class="row2">
+          <button class="btn" style="background:#16a34a;" onclick="cardKnown(true)">✅ Bilirəm</button>
+          <button class="btn btn-gray" onclick="cardKnown(false)">🔁 Təkrar</button>
+        </div>
+      </div>
+      <div class="card" id="wQuizCard" style="display:none;">
+        <div class="muted" id="qzScore" style="font-size:12px;"></div>
+        <div id="qzWord" style="font-size:28px; font-weight:bold; text-align:center; margin:8px 0;"></div>
+        <div style="text-align:center;"><button class="speak" onclick="sayQuizWord()">🔊 Listen</button></div>
+        <button class="opt" id="qz1" onclick="pickQuiz(1)"></button>
+        <button class="opt" id="qz2" onclick="pickQuiz(2)"></button>
+        <button class="opt" id="qz3" onclick="pickQuiz(3)"></button>
+        <p id="qzFb" style="margin-top:12px; font-weight:bold;"></p>
+        <button class="btn" onclick="nextQuiz()">Next →</button>
+      </div>
     </div>
   </div>
 
   <div class="tab" id="t-ai">
     <h2>AI Grammar Checker</h2>
-    <p style="color:#94a3b8; font-size:14px;">Write any English sentence to fix mistakes:</p>
+    <p class="muted">Write any English sentence to fix mistakes:</p>
     <textarea id="inBox" rows="3" placeholder="Example: Yesterday I go to market and buyed apples..."></textarea>
     <button class="btn" onclick="runFix()">✨ Fix Sentence</button>
     <div class="card" id="outBox" style="display:none; margin-top:12px;"></div>
@@ -94,8 +175,11 @@
     <div class="card">
       <p><strong>Current Level:</strong> <span id="pLvl">A1</span></p>
       <p style="margin-top:8px;"><strong>Correct Answers:</strong> <span id="pSolved">0</span></p>
+      <p style="margin-top:8px;"><strong>Streak:</strong> <span id="pStreak">🔥 0</span> <span class="muted" style="font-size:12px;">(ən yaxşı: <span id="pBest">0</span>)</span></p>
       <p style="margin-top:8px;"><strong>Hearts Left:</strong> <span id="pHearts">❤️ 5 / 5</span></p>
+      <p style="margin-top:8px;"><strong>Öyrənilən sözlər:</strong> <span id="pWords">0</span></p>
       <button class="btn btn-ad" onclick="watchHeartAd()">🎬 Refill +5 Hearts ❤️</button>
+      <button class="btn btn-wa" onclick="shareWA()">📱 WhatsApp-da paylaş (<span class="shCnt">0</span>/5) → +5 can ❤️</button>
     </div>
   </div>
 </div>
@@ -103,164 +187,639 @@
 <div class="nav">
   <button class="nbtn on" id="b-levels" onclick="openTab('levels')">🎯 Levels</button>
   <button class="nbtn" id="b-lesson" onclick="openTab('lesson')">📚 Lesson</button>
+  <button class="nbtn" id="b-words" onclick="openTab('words')">📖 Words</button>
   <button class="nbtn" id="b-ai" onclick="openTab('ai')">🤖 AI Fix</button>
   <button class="nbtn" id="b-profile" onclick="openTab('profile')">🏆 Profile</button>
 </div>
 
 <script src="questions.js"></script>
+<script src="extra.js"></script>
 <script>
-  var lvl = 'A1', solved = 0, hearts = 5, idx = 0, answered = false;
+  var CODES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'IELTS', 'DIM'];
+  var NAMES = { IELTS: 'IELTS Prep', DIM: 'DİM tipli məşq' };
+  var SAVE_KEY = 'em_save';
+  var SHARE_NEED = 5;
+  var DAY_MS = 24 * 60 * 60 * 1000;
+
+  var lvl = 'A1', solved = 0, hearts = 5, answered = false;
+  var mode = 'test';
+  var prog = {};
+  var idx = 0;
+  var cur = null;
+  var shares = 0, lastReward = 0, waPending = 0;
+  var streak = 0, bestStreak = 0, lastDay = '';
+  var curOk = 0;
+  var deferredPrompt = null;
+  var words = [];
+  var known = {};
+  var wTopic = null, wi = 0, wView = 'cards', quizWord = null, quizOk = 0, quizAns = false, quizRight = 0, quizTotal = 0;
+
   var fallback = {
-    A1: [{ q: 'Complete: "She ___ to school every day."', a: 'She go to school.', b: 'She goes to school.', c: 'She going to school.', ok: 2 }],
-    A2: [{ q: 'Past of "Buy": "Yesterday I ___ a book."', a: 'buyed', b: 'bought', c: 'buying', ok: 2 }],
+    A1: [{ q: 'Complete: "She ___ to school every day."', a: 'She goes to school.', b: 'She go to school.', c: 'She going to school.', ok: 1 }],
+    A2: [{ q: 'Past of "Buy": "Yesterday I ___ a book."', a: 'bought', b: 'buyed', c: 'buying', ok: 1 }],
     B1: [{ q: 'Conditional: "If it rains, I ___ stay home."', a: 'will', b: 'would', c: 'am', ok: 1 }],
-    B2: [{ q: 'Hypothetical: "If I ___ you, I would accept."', a: 'was', b: 'were', c: 'am', ok: 2 }],
-    C1: [{ q: 'Inversion: "Never ___ such a performance."', a: 'I have seen', b: 'have I seen', c: 'I saw', ok: 2 }],
-    C2: [{ q: 'Meaning of "A Pyrrhic victory":', a: 'Easy win', b: 'Win at too great a cost', c: 'Lucky win', ok: 2 }]
+    B2: [{ q: 'Hypothetical: "If I ___ you, I would accept."', a: 'were', b: 'was', c: 'am', ok: 1 }],
+    C1: [{ q: 'Inversion: "Never ___ such a performance."', a: 'have I seen', b: 'I have seen', c: 'I saw', ok: 1 }],
+    C2: [{ q: 'Meaning of "A Pyrrhic victory":', a: 'Win at too great a cost', b: 'Easy win', c: 'Lucky win', ok: 1 }]
   };
 
-  function getArr() {
-    return (window.QUESTION_BANK && window.QUESTION_BANK[lvl] && window.QUESTION_BANK[lvl].length) ? window.QUESTION_BANK[lvl] : fallback[lvl];
+  var SAY_PAT = [
+    /^Translate into English:/, /^Choose the correct past form of/, /^Past Simple of/,
+    /^Which idiom means:/, /^Which C1 word means/, /^Academic English: Precise term for/,
+    /^Select the C2 term meaning/, /^Native Lexicon:/
+  ];
+  var arrCache = {};
+
+  function baseArr(code) {
+    var b = window.QUESTION_BANK, x = window.EXTRA;
+    if (b && b[code] && b[code].length) return b[code];
+    if (x && x.exams && x.exams[code] && x.exams[code].length) return x.exams[code];
+    return fallback[code] || [];
   }
+
+  function hasData(code) { return baseArr(code).length > 0; }
+
+  function rightOf(it) { return [it.a, it.b, it.c][it.ok - 1]; }
+
+  function sayable(it) {
+    if (it.q.indexOf('___') !== -1) return true;
+    for (var i = 0; i < SAY_PAT.length; i++) if (SAY_PAT[i].test(it.q)) return true;
+    return false;
+  }
+
+  function modeArr(code, m) {
+    var key = code + '|' + m;
+    if (arrCache[key]) return arrCache[key];
+    var base = baseArr(code);
+    var out = m === 'test' ? base : base.filter(sayable);
+    arrCache[key] = out;
+    return out;
+  }
+
+  function curArr() {
+    var a = modeArr(lvl, mode);
+    return a.length ? a : modeArr(lvl, 'test');
+  }
+
+  function progKey() { return mode === 'test' ? lvl : lvl + '_' + mode; }
+
+  /* ---------- date helpers (local time) ---------- */
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function dayNum(str) {
+    var p = str.split('-');
+    return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+  }
+
+  /* ---------- save / load ---------- */
   function loadSave() {
     try {
-      var s = JSON.parse(localStorage.getItem('em_save') || '{}');
+      var s = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
       if (typeof s.hearts === 'number') hearts = Math.max(0, Math.min(5, s.hearts));
       if (typeof s.solved === 'number') solved = s.solved;
-      if (s.lvl && fallback[s.lvl]) lvl = s.lvl;
-      if (typeof s.idx === 'number') idx = s.idx;
+      if (s.lvl && CODES.indexOf(s.lvl) !== -1 && hasData(s.lvl)) lvl = s.lvl;
+      if (s.prog && typeof s.prog === 'object') {
+        Object.keys(s.prog).forEach(function (k) { if (typeof s.prog[k] === 'number') prog[k] = Math.max(0, s.prog[k]); });
+      } else if (typeof s.idx === 'number' && s.lvl) {
+        prog[s.lvl] = Math.max(0, s.idx);
+      }
+      if (typeof s.shares === 'number') shares = Math.max(0, s.shares);
+      if (typeof s.lastReward === 'number') lastReward = s.lastReward;
+      if (typeof s.streak === 'number') streak = Math.max(0, s.streak);
+      if (typeof s.bestStreak === 'number') bestStreak = Math.max(0, s.bestStreak);
+      if (typeof s.lastDay === 'string') lastDay = s.lastDay;
+      if (s.known && typeof s.known === 'object') known = s.known;
     } catch (e) {}
+    idx = prog[progKey()] || 0;
   }
 
   function saveGame() {
-    try { localStorage.setItem('em_save', JSON.stringify({ hearts: hearts, solved: solved, lvl: lvl, idx: idx })); } catch (e) {}
+    try {
+      prog[progKey()] = idx;
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        hearts: hearts, solved: solved, lvl: lvl, prog: prog,
+        shares: shares, lastReward: lastReward,
+        streak: streak, bestStreak: bestStreak, lastDay: lastDay, known: known
+      }));
+    } catch (e) {}
   }
-    function updateStats() {
+
+  /* ---------- streak ---------- */
+  function shownStreak() {
+    if (!lastDay) return 0;
+    var diff = dayNum(todayStr()) - dayNum(lastDay);
+    return diff > 1 ? 0 : streak;
+  }
+
+  function touchStreak() {
+    var t = todayStr();
+    if (lastDay === t) return;
+    if (lastDay && dayNum(t) - dayNum(lastDay) === 1) streak++;
+    else streak = 1;
+    lastDay = t;
+    if (streak > bestStreak) bestStreak = streak;
+  }
+
+  /* ---------- UI refresh ---------- */
+  function knownCount() {
+    var n = 0;
+    Object.keys(known).forEach(function (t) { n += Object.keys(known[t] || {}).length; });
+    return n;
+  }
+
+  function updateStats() {
     saveGame();
+    var st = shownStreak();
     document.getElementById('hTxt').innerText = '❤️ ' + hearts;
+    document.getElementById('sTxt').innerText = '🔥 ' + st;
     document.getElementById('pSolved').innerText = solved;
     document.getElementById('pHearts').innerText = '❤️ ' + hearts + ' / 5';
+    document.getElementById('pStreak').innerText = '🔥 ' + st;
+    document.getElementById('pBest').innerText = bestStreak;
+    document.getElementById('pWords').innerText = knownCount();
+    document.querySelectorAll('.shCnt').forEach(function (el) { el.innerText = shares; });
     document.getElementById('quizArea').style.display = hearts <= 0 ? 'none' : 'block';
     document.getElementById('lockArea').style.display = hearts <= 0 ? 'block' : 'none';
+    document.getElementById('modeBar').style.display = hearts <= 0 ? 'none' : 'grid';
+  }
+
+  function tagName(k) { return k === 'DIM' ? 'DİM' : k; }
+
+  function refreshCounts() {
+    var total = 0;
+    CODES.forEach(function (k) {
+      var card = document.getElementById('c-' + k);
+      if (!hasData(k)) { card.style.display = 'none'; return; }
+      card.style.display = '';
+      var n = baseArr(k).length;
+      total += n;
+      document.getElementById('n-' + k).innerText = tagName(k) + ' • ' + n + ' Qs';
+    });
+    document.getElementById('lvlSub').innerText = 'Interactive questions (' + total + ' total):';
+  }
+
+  function refreshModeBar() {
+    var labels = { test: '📝 Test', listen: '🎧 Dinlə', write: '⌨️ Yaz' };
+    ['test', 'listen', 'write'].forEach(function (m) {
+      var n = modeArr(lvl, m).length;
+      var b = document.getElementById('m-' + m);
+      b.innerText = labels[m] + ' (' + n + ')';
+      b.className = 'mbtn' + (m === mode ? ' on' : '');
+    });
+  }
+
+  function markLevel() {
+    document.querySelectorAll('.lvl').forEach(function (el) { el.className = 'lvl'; });
+    document.getElementById('c-' + lvl).className = 'lvl sel';
+    document.getElementById('lHead').innerText = NAMES[lvl] || ('Level ' + lvl);
+    document.getElementById('pLvl').innerText = NAMES[lvl] || lvl;
+    refreshModeBar();
   }
 
   function setLvl(code) {
-    lvl = code; idx = 0;
-    document.querySelectorAll('.lvl').forEach(function(el) { el.className = 'lvl'; });
-    document.getElementById('c-' + code).className = 'lvl sel';
-    document.getElementById('lHead').innerText = 'Level ' + code;
-    document.getElementById('pLvl').innerText = code;
+    if (!hasData(code)) return;
+    prog[progKey()] = idx;
+    lvl = code;
+    if (!modeArr(lvl, mode).length) mode = 'test';
+    idx = prog[progKey()] || 0;
+    markLevel();
+    renderQ();
+  }
+
+  function setMode(m) {
+    if (m === mode) return;
+    if (!modeArr(lvl, m).length) {
+      alert('Bu səviyyədə bu rejim üçün uyğun sual yoxdur. Başqa səviyyə seç.');
+      return;
+    }
+    prog[progKey()] = idx;
+    mode = m;
+    idx = prog[progKey()] || 0;
+    refreshModeBar();
     renderQ();
   }
 
   function openTab(name) {
-    document.querySelectorAll('.tab').forEach(function(el) { el.className = 'tab'; });
-    document.querySelectorAll('.nbtn').forEach(function(el) { el.className = 'nbtn'; });
+    document.querySelectorAll('.tab').forEach(function (el) { el.className = 'tab'; });
+    document.querySelectorAll('.nbtn').forEach(function (el) { el.className = 'nbtn'; });
     document.getElementById('t-' + name).className = 'tab on';
     document.getElementById('b-' + name).className = 'nbtn on';
     if (name === 'lesson') renderQ();
+    if (name === 'words') renderWords();
     updateStats();
+  }
+
+  /* ---------- questions ---------- */
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
   }
 
   function renderQ() {
     if (hearts <= 0) { updateStats(); return; }
     answered = false;
-    var arr = getArr();
+    var arr = curArr();
     var pos = idx % arr.length;
     var item = arr[pos];
+    cur = item;
+    var isW = mode === 'write', isL = mode === 'listen';
+
+    var sp = document.getElementById('speakBtn');
+    sp.style.display = isW ? 'none' : '';
+    sp.innerText = isL ? '🔊 Dinlə' : '🔊 Listen English';
+    document.getElementById('writeBox').style.display = isW ? 'block' : 'none';
+    var inp = document.getElementById('wInput');
+    inp.value = '';
+    inp.disabled = false;
+    document.getElementById('wCheck').disabled = false;
+
+    var opts = shuffle([
+      { t: item.a, good: item.ok === 1 },
+      { t: item.b, good: item.ok === 2 },
+      { t: item.c, good: item.ok === 3 }
+    ]);
+    curOk = 0;
+    for (var i = 0; i < 3; i++) {
+      var b = document.getElementById('o' + (i + 1));
+      b.style.display = isW ? 'none' : '';
+      b.innerText = opts[i].t;
+      b.className = 'opt';
+      if (opts[i].good) curOk = i + 1;
+    }
     document.getElementById('qCount').innerText = (pos + 1) + ' / ' + arr.length;
-    document.getElementById('qText').innerText = item.q;
-    document.getElementById('o1').innerText = item.a;
-    document.getElementById('o2').innerText = item.b;
-    document.getElementById('o3').innerText = item.c;
-    document.getElementById('o1').className = 'opt';
-    document.getElementById('o2').className = 'opt';
-
-document.getElementById('o3').className = 'opt';
-document.getElementById('fbText').innerText = '';
-updateStats();
-}
-function sayQuestion() {
-  var arr = getArr();
-  var item = arr[idx % arr.length];
-  var text = item.q.replace(/___/g, ' , ');
-
-  function viaAudio() {
-    try {
-      var a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text));
-      var p = a.play();
-      if (p && p.catch) p.catch(function () { alert('Səs oxumaq alınmadı. Telefonda media səsini və interneti yoxla.'); });
-    } catch (e) { alert('Səs oxumaq alınmadı.'); }
+    document.getElementById('qText').innerText = isL ? '🎧 Eşit və eyni olanı seç (🔊 düyməsinə bas)' : item.q;
+    document.getElementById('fbText').innerText = '';
+    var ex = document.getElementById('exBox');
+    ex.style.display = 'none';
+    ex.innerText = '';
+    updateStats();
   }
 
-  if (!('speechSynthesis' in window)) { viaAudio(); return; }
-  var synth = window.speechSynthesis;
-  synth.cancel();
-  setTimeout(function () {
-    var started = false;
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = 0.9;
-    u.onstart = function () { started = true; };
-    u.onerror = function () { if (!started) { started = true; viaAudio(); } };
-    synth.speak(u);
-    if (synth.paused) synth.resume();
-    setTimeout(function () {
-      if (!started) { started = true; synth.cancel(); viaAudio(); }
-    }, 1500);
-  }, 150);
-}
-function pickOpt(choice) {
-if (answered || hearts <= 0) return;
-answered = true;
-var arr = getArr();
-var item = arr[idx % arr.length];
-var fb = document.getElementById('fbText');
-document.getElementById('o' + item.ok).className = 'opt ok';
-if (choice === item.ok) {
-solved++;
-fb.style.color = '#34d399';
-fb.innerText = '✅ Correct!';
-} else {
-document.getElementById('o' + choice).className = 'opt no';
-hearts = Math.max(0, hearts - 1);
-fb.style.color = '#f87171';
-fb.innerText = '❌ Wrong! (-1 ❤️)';
-if (hearts <= 0) { setTimeout(updateStats, 800); return; }
-}
-updateStats();
-}
-function loadNext() {
-if (hearts <= 0) { updateStats(); return; }
-idx++;
-renderQ();
-}
-function watchHeartAd() {
-window.open('https://uplcm.com/4/12405762', '_blank', 'noopener,noreferrer');
-hearts = 5;
-alert('❤️ +5 Can əlavə olundu!');
-renderQ();
-}
-function runFix() {
-var val = document.getElementById('inBox').value.trim();
-if (!val) return;
-val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yesterday i go/gi, 'Yesterday I went').replace(/i is/gi, 'I am').replace(/she don't/gi, "she doesn't");
-val = val.charAt(0).toUpperCase() + val.slice(1);
-var box = document.getElementById('outBox');
-box.style.display = 'block';
-box.innerHTML = '✅ Natural Sentence: ' + val;
-}
-     loadSave();
-document.querySelectorAll('.lvl').forEach(function(el) { el.className = 'lvl'; });
-document.getElementById('c-' + lvl).className = 'lvl sel';
-document.getElementById('lHead').innerText = 'Level ' + lvl;
-document.getElementById('pLvl').innerText = lvl;
-renderQ();
+  function makeExplain(item) {
+    if (item.e) return item.e;
+    var right = rightOf(item);
+    var m;
+    if ((m = item.q.match(/^Past Simple of "(.+?)"/))) {
+      return '"' + m[1] + '" felinin keçmiş zaman (Past Simple) forması: "' + right + '".';
+    }
+    if (item.q.indexOf('___') !== -1) {
+      return 'Düzgün cümlə: ' + item.q.replace('___', right);
+    }
+    if ((m = item.q.match(/^(?:What does|Meaning of) "(.+?)"/)) || (m = item.q.match(/^C1 Vocabulary .+? "(.+?)" means/)) || (m = item.q.match(/^C2 Mastery .+? Define "(.+?)"/))) {
+      return '"' + m[1] + '" sözünün mənası: "' + right + '".';
+    }
+    if ((m = item.q.match(/^(?:Translate into English:|Which idiom means:|Which C1 word means|Select the C2 term meaning) "(.+?)"/)) || (m = item.q.match(/^(?:Academic English: Precise term for|Native Lexicon:) "(.+?)"/))) {
+      return '"' + m[1] + '" mənasını verən düzgün ifadə: "' + right + '".';
+    }
+    if ((m = item.q.match(/^Past Simple of "(.+?)"/)) || (m = item.q.match(/^Choose the correct past form of "(.+?)"/))) {
+      return '"' + m[1] + '" felinin keçmiş zaman (Past Simple) forması: "' + right + '".';
+    }
+    return 'Düzgün cavab: "' + right + '".';
+  }
 
-  </script>
+  function showResult(ok, extra) {
+    var fb = document.getElementById('fbText');
+    if (ok) {
+      solved++;
+      fb.style.color = '#34d399';
+      fb.innerText = '✅ Correct!';
+    } else {
+      hearts = Math.max(0, hearts - 1);
+      fb.style.color = '#f87171';
+      fb.innerText = '❌ Wrong! (-1 ❤️)' + (extra || '');
+    }
+    touchStreak();
+    var ex = document.getElementById('exBox');
+    ex.innerText = '💡 İzah: ' + makeExplain(cur);
+    ex.style.display = 'block';
+    if (hearts <= 0) { setTimeout(updateStats, 1200); saveGame(); return; }
+    updateStats();
+  }
+
+  function pickOpt(choice) {
+    if (answered || hearts <= 0 || !cur) return;
+    answered = true;
+    document.getElementById('o' + curOk).className = 'opt ok';
+    if (choice !== curOk) document.getElementById('o' + choice).className = 'opt no';
+    showResult(choice === curOk, '');
+  }
+
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"“”]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function checkWrite() {
+    if (answered || hearts <= 0 || !cur) return;
+    var v = document.getElementById('wInput').value;
+    if (!norm(v)) return;
+    answered = true;
+    var right = rightOf(cur);
+    var ok = norm(v) === norm(right);
+    document.getElementById('wInput').disabled = true;
+    document.getElementById('wCheck').disabled = true;
+    showResult(ok, ok ? '' : ' Düzgün cavab: ' + right);
+  }
+
+  function loadNext() {
+    if (hearts <= 0) { updateStats(); return; }
+    idx++;
+    renderQ();
+  }
+
+  /* ---------- speech ---------- */
+  function speak(text) {
+    function viaAudio() {
+      try {
+        var a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text));
+        var p = a.play();
+        if (p && p.catch) p.catch(function () { alert('Səs oxumaq alınmadı. Telefonda media səsini və interneti yoxla.'); });
+      } catch (e) { alert('Səs oxumaq alınmadı.'); }
+    }
+    if (!('speechSynthesis' in window)) { viaAudio(); return; }
+    var synth = window.speechSynthesis;
+    synth.cancel();
+    setTimeout(function () {
+      var started = false;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      u.onstart = function () { started = true; };
+      u.onerror = function () { if (!started) { started = true; viaAudio(); } };
+      synth.speak(u);
+      if (synth.paused) synth.resume();
+      setTimeout(function () {
+        if (!started) { started = true; synth.cancel(); viaAudio(); }
+      }, 1500);
+    }, 150);
+  }
+
+  function sayQuestion() {
+    if (!cur) return;
+    if (mode === 'listen') speak(rightOf(cur));
+    else speak(cur.q.replace(/___/g, ' , '));
+  }
+
+  /* ---------- word of the day ---------- */
+  function buildWords() {
+    var seen = {};
+    ['A1', 'B1'].forEach(function (k) {
+      baseArr(k).forEach(function (it) {
+        var m = it.q.match(/^What does "(.+?)" mean\?$/);
+        if (!m || seen[m[1]]) return;
+        seen[m[1]] = true;
+        words.push({ w: m[1], m: rightOf(it) });
+      });
+    });
+    topicsList().forEach(function (t) {
+      t.words.forEach(function (w) {
+        if (seen[w.en]) return;
+        seen[w.en] = true;
+        words.push({ w: w.en, m: w.az });
+      });
+    });
+  }
+
+  function wotdItem() { return words[dayNum(todayStr()) % words.length]; }
+
+  function showWord() {
+    if (!words.length) return;
+    var item = wotdItem();
+    document.getElementById('wWord').innerText = item.w;
+    document.getElementById('wMean').innerText = item.m;
+    document.getElementById('wotd').style.display = 'block';
+  }
+
+  function sayWord() { if (words.length) speak(wotdItem().w); }
+
+  /* ---------- topic words ---------- */
+  function topicsList() { return (window.EXTRA && window.EXTRA.topics) || []; }
+  function topicById(id) {
+    var l = topicsList();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+  function knownIn(t) { return Object.keys(known[t.id] || {}).length; }
+
+  function renderWords() {
+    var g = document.getElementById('wGrid');
+    g.innerHTML = '';
+    topicsList().forEach(function (t) {
+      var b = document.createElement('button');
+      b.className = 'tbtn';
+      b.innerHTML = '<span style="font-size:26px;">' + t.icon + '</span><br>' + t.name + '<small>' + knownIn(t) + ' / ' + t.words.length + ' öyrənilib</small>';
+      b.onclick = function () { openTopic(t.id); };
+      g.appendChild(b);
+    });
+    if (!topicsList().length) g.innerHTML = '<p class="muted">Sözlər yüklənmədi.</p>';
+    if (wTopic) { document.getElementById('wTopics').style.display = 'none'; document.getElementById('wTopicView').style.display = 'block'; }
+    else { document.getElementById('wTopics').style.display = 'block'; document.getElementById('wTopicView').style.display = 'none'; }
+  }
+
+  function openTopic(id) {
+    var t = topicById(id);
+    if (!t) return;
+    wTopic = id;
+    wi = 0;
+    for (var i = 0; i < t.words.length; i++) {
+      if (!(known[id] && known[id][t.words[i].en])) { wi = i; break; }
+    }
+    document.getElementById('wTitle').innerText = t.icon + ' ' + t.name;
+    renderWords();
+    wMode('cards');
+  }
+
+  function backTopics() {
+    wTopic = null;
+    renderWords();
+  }
+
+  function wMode(m) {
+    wView = m;
+    document.getElementById('wm-cards').className = 'mbtn' + (m === 'cards' ? ' on' : '');
+    document.getElementById('wm-quiz').className = 'mbtn' + (m === 'quiz' ? ' on' : '');
+    document.getElementById('wCard').style.display = m === 'cards' ? 'block' : 'none';
+    document.getElementById('wQuizCard').style.display = m === 'quiz' ? 'block' : 'none';
+    if (m === 'cards') showCard();
+    else { quizRight = 0; quizTotal = 0; nextQuiz(); }
+  }
+
+  function showCard() {
+    var t = topicById(wTopic);
+    if (!t) return;
+    var w = t.words[wi % t.words.length];
+    document.getElementById('cWord').innerText = w.en;
+    document.getElementById('cMean').innerText = '';
+    document.getElementById('cShow').style.display = '';
+    document.getElementById('cBtns').style.display = 'none';
+    document.getElementById('wProg').innerText = ((wi % t.words.length) + 1) + ' / ' + t.words.length + ' • ✅ ' + knownIn(t);
+  }
+
+  function revealCard() {
+    var t = topicById(wTopic);
+    if (!t) return;
+    var w = t.words[wi % t.words.length];
+    document.getElementById('cMean').innerText = w.az;
+    document.getElementById('cShow').style.display = 'none';
+    document.getElementById('cBtns').style.display = 'grid';
+  }
+
+  function sayCard() {
+    var t = topicById(wTopic);
+    if (t) speak(t.words[wi % t.words.length].en);
+  }
+
+  function cardKnown(yes) {
+    var t = topicById(wTopic);
+    if (!t) return;
+    var w = t.words[wi % t.words.length];
+    if (!known[t.id]) known[t.id] = {};
+    if (yes) known[t.id][w.en] = true; else delete known[t.id][w.en];
+    touchStreak();
+    wi++;
+    updateStats();
+    showCard();
+  }
+
+  function nextQuiz() {
+    var t = topicById(wTopic);
+    if (!t) return;
+    quizAns = false;
+    var w = t.words[Math.floor(Math.random() * t.words.length)];
+    var others = shuffle(t.words.filter(function (x) { return x.en !== w.en && x.az !== w.az; })).slice(0, 2);
+    var opts = shuffle([{ t: w.az, good: true }, { t: others[0].az, good: false }, { t: others[1].az, good: false }]);
+    quizWord = w.en;
+    quizOk = 0;
+    for (var i = 0; i < 3; i++) {
+      var b = document.getElementById('qz' + (i + 1));
+      b.innerText = opts[i].t;
+      b.className = 'opt';
+      if (opts[i].good) quizOk = i + 1;
+    }
+    document.getElementById('qzWord').innerText = w.en;
+    document.getElementById('qzFb').innerText = '';
+    document.getElementById('qzScore').innerText = 'Düzgün: ' + quizRight + ' / ' + quizTotal;
+    document.getElementById('wProg').innerText = t.name;
+  }
+
+  function pickQuiz(c) {
+    if (quizAns) return;
+    quizAns = true;
+    quizTotal++;
+    document.getElementById('qz' + quizOk).className = 'opt ok';
+    var fb = document.getElementById('qzFb');
+    if (c === quizOk) { quizRight++; fb.style.color = '#34d399'; fb.innerText = '✅ Correct!'; }
+    else { document.getElementById('qz' + c).className = 'opt no'; fb.style.color = '#f87171'; fb.innerText = '❌ Wrong!'; }
+    document.getElementById('qzScore').innerText = 'Düzgün: ' + quizRight + ' / ' + quizTotal;
+    touchStreak();
+    updateStats();
+  }
+
+  function sayQuizWord() { if (quizWord) speak(quizWord); }
+
+  /* ---------- WhatsApp share reward ---------- */
+  function shareText() {
+    var t = '📘 EnglishMaster: ' + solved + ' düzgün cavab ✅';
+    var st = shownStreak();
+    if (st > 0) t += ' 🔥 ' + st + ' günlük seriya';
+    t += '! A1-dən C2-yə qədər pulsuz ingilis dili sualları. Sən də yoxla: ' + location.origin + location.pathname;
+    return t;
+  }
+
+  function shareWA() {
+    var now = Date.now();
+    if (now - lastReward < DAY_MS) {
+      alert('Bonusu bu gün artıq almısan. Sabah yenə paylaşa bilərsən.');
+      return;
+    }
+    waPending = now;
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText()), '_blank', 'noopener,noreferrer');
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || !waPending) return;
+    var spent = Date.now() - waPending;
+    waPending = 0;
+    if (spent < 4000 || spent > 600000) return;
+    shares++;
+    if (shares >= SHARE_NEED) {
+      shares = 0;
+      lastReward = Date.now();
+      hearts = 5;
+      alert('🎉 5 paylaşma tamamlandı! ❤️ +5 can əlavə olundu.');
+      renderQ();
+    } else {
+      alert('✅ Paylaşıldı: ' + shares + ' / ' + SHARE_NEED);
+    }
+    updateStats();
+  });
+
+  /* ---------- heart ad ---------- */
+  function watchHeartAd() {
+    window.open('https://uplcm.com/4/12405762', '_blank', 'noopener,noreferrer');
+    hearts = 5;
+    alert('❤️ +5 Can əlavə olundu!');
+    renderQ();
+  }
+
+  /* ---------- AI grammar fix ---------- */
+  function runFix() {
+    var val = document.getElementById('inBox').value.trim();
+    if (!val) return;
+    val = val.replace(/buyed/gi, 'bought').replace(/goed/gi, 'went').replace(/yesterday i go/gi, 'Yesterday I went').replace(/i is/gi, 'I am').replace(/she don't/gi, "she doesn't");
+    val = val.charAt(0).toUpperCase() + val.slice(1);
+    var box = document.getElementById('outBox');
+    box.style.display = 'block';
+    box.innerText = '✅ Natural Sentence: ' + val;
+  }
+
+  /* ---------- install (PWA) ---------- */
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  function installApp() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    } else {
+      alert('Chrome-da yuxarıdakı ⋮ menyusuna bas və "Ana ekrana əlavə et" seç.\niPhone-da: Paylaş düyməsi → "Ana ekrana əlavə et".');
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    document.getElementById('installBtn').style.display = 'none';
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('em-sw.js').catch(function () {});
+    });
+  }
+
+  document.getElementById('wInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') checkWrite();
+  });
+
+  /* ---------- start ---------- */
+  loadSave();
+  buildWords();
+  showWord();
+  refreshCounts();
+  markLevel();
+  if (isStandalone()) document.getElementById('installBtn').style.display = 'none';
+  renderQ();
+</script>
 </body>
 </html>
-
-
-
-
